@@ -34,3 +34,24 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+# Bitki Öneri Sistemi - Uzman Sistem Projesi
+
+Bu proje, kural tabanlı bir uzman sistem kullanarak kullanıcı anketine göre bitki önerisi yapar.
+
+## Kullanılan Yöntemler
+- Karar Ağacı (Işık → Deneyim → Nem / Çiçek / Sulama)
+- If-Else-Then Zinciri
+- Önerme Mantığı
+
+## Kurallar (Özet)
+- Işık az + deneyim başlangıç → Kolay bakım
+- Işık çok + sulama seyrek → Kaktüs
+- Evcil hayvan evet → Zararsız bitki
+- Işık orta + çiçek evet → Çiçekli bitki
+
+## Çalıştırma
+```bash
+npm install
+npm run dev
