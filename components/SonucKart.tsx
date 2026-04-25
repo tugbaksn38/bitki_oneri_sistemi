@@ -6,7 +6,7 @@ export default function SonucKart({ bitki }: { bitki: Bitki }) {
   return (
     <div className="kart">
       <h2>🌿 Sizin için önerilen bitki:</h2>
-      <h1 style={{ color: "#2d6a4f" }}>{bitki.ad}</h1>
+      <h1 style={{ color: "#27d587" }}>{bitki.ad}</h1>
       <Image
         src={resimYolu(bitki.id)}
         alt={bitki.ad}
