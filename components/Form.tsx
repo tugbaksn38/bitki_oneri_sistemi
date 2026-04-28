@@ -8,7 +8,7 @@ export default function Form() {
   const router = useRouter();
   const [formData, setFormData] = useState<AnketVerisi>({
     isik: "orta",
-    nem: "dusuk",
+    nem: "normal",     // ✅ "normal" olarak değiştirildi
     deneyim: "baslangic",
     cicek: "hayir",
     sulama: "orta",
@@ -45,6 +45,7 @@ export default function Form() {
         <label>💧 Ortam nem durumu</label>
         <select name="nem" value={formData.nem} onChange={handleChange}>
           <option value="dusuk">Düşük (kuru hava)</option>
+          <option value="normal">Normal (ortalama nem)</option>   {/* ✅ "normal" eklendi */}
           <option value="yuksek">Yüksek (nemli)</option>
         </select>
       </div>

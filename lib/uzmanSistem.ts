@@ -1,13 +1,13 @@
 export type AnketVerisi = {
   isik: "az" | "orta" | "cok";
-  nem: "dusuk" | "yuksek";
+  nem: "dusuk" | "normal" | "yuksek";  // ✅ "normal" eklendi
   deneyim: "baslangic" | "orta" | "ileri";
   cicek: "evet" | "hayir";
   sulama: "seyrek" | "orta" | "sik";
   evcil_hayvan: "evet" | "hayir";
   bebek_cocuk: "evet" | "hayir";
   bakim_zorlugu: "kolay" | "orta" | "zor";
-  bakim_suresi: "az" | "orta" | "fazla";   // 👈 BUNU EKLEYİN
+  bakim_suresi: "az" | "orta" | "fazla";
   hava_temizleme: "evet" | "hayir";
   butce: "dusuk" | "orta" | "yuksek";
 };
@@ -36,9 +36,9 @@ export const bitkiler: Bitki[] = [
 ];
 
 export function bitkiOner(veri: AnketVerisi): Bitki {
-  // Puanları başlat (0-100 arası)
+  // Puanları başlat
   const puanlar: Record<string, number> = {};
-  bitkiler.forEach(bitki => { puanlar[bitki.id] = 50; }); // Başlangıç puanı 50
+  bitkiler.forEach(bitki => { puanlar[bitki.id] = 50; });
 
   // ============ IŞIK ============
   if (veri.isik === "az") {
@@ -46,11 +46,11 @@ export function bitkiOner(veri: AnketVerisi): Bitki {
     puanlar["baris_cicegi"] += 25;
     puanlar["calathea"] += 25;
     puanlar["kurdele_cicegi"] += 10;
-    puanlar["orka"] = (puanlar["orka"] || 50) - 20;
-    puanlar["yukka"] = (puanlar["yukka"] || 50) - 20;
-    puanlar["sukulent"] = (puanlar["sukulent"] || 50) - 15;
-    puanlar["aloe_vera"] = (puanlar["aloe_vera"] || 50) - 15;
-    puanlar["kalanchoe"] = (puanlar["kalanchoe"] || 50) - 15;
+    puanlar["orkide"] = (puanlar["orkide"] ?? 50) - 20;  // ✅ DÜZELTİLDİ: "orka" -> "orkide"
+    puanlar["yukka"] = (puanlar["yukka"] ?? 50) - 20;
+    puanlar["sukulent"] = (puanlar["sukulent"] ?? 50) - 15;
+    puanlar["aloe_vera"] = (puanlar["aloe_vera"] ?? 50) - 15;
+    puanlar["kalanchoe"] = (puanlar["kalanchoe"] ?? 50) - 15;
   } 
   else if (veri.isik === "orta") {
     puanlar["orkide"] += 30;
@@ -68,12 +68,12 @@ export function bitkiOner(veri: AnketVerisi): Bitki {
     puanlar["yukka"] += 30;
     puanlar["sukulent"] += 30;
     puanlar["kalanchoe"] += 25;
-    puanlar["pasa_kilici"] = (puanlar["pasa_kilici"] || 50) - 15;
-    puanlar["baris_cicegi"] = (puanlar["baris_cicegi"] || 50) - 15;
-    puanlar["calathea"] = (puanlar["calathea"] || 50) - 15;
+    puanlar["pasa_kilici"] = (puanlar["pasa_kilici"] ?? 50) - 15;
+    puanlar["baris_cicegi"] = (puanlar["baris_cicegi"] ?? 50) - 15;
+    puanlar["calathea"] = (puanlar["calathea"] ?? 50) - 15;
   }
 
-  // ============ NEM ============
+  // ============ NEM (normal seçeneği eklendi) ============
   if (veri.nem === "yuksek") {
     puanlar["calathea"] += 25;
     puanlar["orkide"] += 25;
@@ -90,6 +90,7 @@ export function bitkiOner(veri: AnketVerisi): Bitki {
     puanlar["calathea"] -= 20;
     puanlar["orkide"] -= 15;
   }
+  // nem === "normal" ise hiçbir değişiklik yapma (nötr)
 
   // ============ DENEYİM ============
   if (veri.deneyim === "baslangic") {
@@ -141,17 +142,14 @@ export function bitkiOner(veri: AnketVerisi): Bitki {
     puanlar["pasa_kilici"] -= 10;
   }
 
-  // ============ EVCİL HAYVAN (DENGELİ) ============
+  // ============ EVCİL HAYVAN ============
   if (veri.evcil_hayvan === "evet") {
-    // Güvenli bitkilere pozitif
     puanlar["kurdele_cicegi"] += 25;
     puanlar["afrika_menekşesi"] += 20;
     puanlar["calathea"] += 15;
     puanlar["pasa_kilici"] += 10;
-    // Zehirli olabilen bitkilere hafif negatif (aşırı değil)
     puanlar["baris_cicegi"] -= 10;
     puanlar["aloe_vera"] -= 8;
-    puanlar["sukulent"] = (puanlar["sukulent"] || 50); // nötr
   }
 
   // ============ BEBEK/ÇOCUK ============
@@ -198,12 +196,29 @@ export function bitkiOner(veri: AnketVerisi): Bitki {
     puanlar["kaucuk"] += 10;
   }
 
+  // ============ BAKIM SÜRESİ (yeni eklendi) ============
+  if (veri.bakim_suresi === "az") {
+    puanlar["pasa_kilici"] += 15;
+    puanlar["sukulent"] += 15;
+    puanlar["aloe_vera"] += 10;
+    puanlar["yukka"] += 10;
+    puanlar["calathea"] -= 15;
+    puanlar["aska_merdiveni"] -= 10;
+  } 
+  else if (veri.bakim_suresi === "fazla") {
+    puanlar["calathea"] += 20;
+    puanlar["aska_merdiveni"] += 15;
+    puanlar["orkide"] += 10;
+    puanlar["pasa_kilici"] -= 10;
+    puanlar["sukulent"] -= 10;
+  }
+
   // ============ EN YÜKSEK PUANLI BİTKİYİ BUL ============
   let enYuksekBitki = bitkiler[0];
-  let enYuksekPuan = puanlar[enYuksekBitki.id] || 0;
+  let enYuksekPuan = puanlar[enYuksekBitki.id] ?? 0;
 
   for (const bitki of bitkiler) {
-    const puan = puanlar[bitki.id] || 0;
+    const puan = puanlar[bitki.id] ?? 0;
     if (puan > enYuksekPuan) {
       enYuksekPuan = puan;
       enYuksekBitki = bitki;
