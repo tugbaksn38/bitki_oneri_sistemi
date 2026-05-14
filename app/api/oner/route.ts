@@ -1,3 +1,4 @@
+// app/api/oner/route.ts
 import { NextResponse } from "next/server";
 import { bitkiOner, AnketVerisi } from "@/lib/uzmanSistem";
 
